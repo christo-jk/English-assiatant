@@ -1,0 +1,17 @@
+cd C:\Users\acer\Downloads\english-assistant
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+pip install flask
+pip install python-dotenv
+pip install language_tool_python
+pip install SpeechRecognition
+pip install pyaudio
+pip install --only-binary=:all: pyaudio
+winget install ffmpeg
+ffmpeg -version
+ls -Force
+notepad .env
+OPENAI_API_KEY=your_actual_key_here
+copy .env.example .env
+notepad .env

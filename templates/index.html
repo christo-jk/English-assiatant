@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI English Learning Assistant</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ══ HEADER ══ -->
+  <header>
+    <div class="logo">
+      <div class="logo-badge"></div>
+      <div class="logo-text">
+        <span class="logo-title">English AI</span>
+        <span class="logo-sub">Learning Assistant</span>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="grammar">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        Grammar
+      </button>
+      <button class="tab-btn" data-tab="chat">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Chatbot
+      </button>
+      <button class="tab-btn" data-tab="voice">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        Voice
+      </button>
+    </nav>
+  </header>
+
+  <!-- ══ MAIN ══ -->
+  <main>
+
+    <!-- ════════════════════════════
+         TAB 1 — GRAMMAR CHECK
+    ════════════════════════════ -->
+    <section id="tab-grammar" class="tab-content active">
+
+      <div class="page-hero">
+        <h1>Grammar Checker</h1>
+        <p>Paste or type any sentence — get an instant score, corrections, and explanations.</p>
+      </div>
+
+      <div class="card">
+        <div class="input-label-row">
+          <label for="grammar-input">Your sentence</label>
+          <span class="hint">Ctrl + Enter to check</span>
+        </div>
+        <textarea id="grammar-input" rows="4"
+          placeholder="e.g. She don't likes apples and he go to school yesterday."></textarea>
+
+        <div class="action-row">
+          <button id="grammar-btn" class="btn primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            Check Grammar
+          </button>
+          <button id="grammar-clear-btn" class="btn ghost">Clear</button>
+        </div>
+
+        <div id="grammar-result" class="result-box hidden">
+
+          <div class="score-header">
+            <div class="score-left">
+              <span class="score-label">Grammar Score</span>
+              <span id="grammar-score" class="score-pill">—</span>
+            </div>
+            <div id="grammar-score-bar-wrap" class="score-bar-wrap">
+              <div id="grammar-score-bar" class="score-bar"></div>
+            </div>
+          </div>
+
+          <div class="result-grid">
+            <div class="result-col">
+              <div class="col-label original-label">Original</div>
+              <p id="grammar-original" class="text-block"></p>
+            </div>
+            <div class="result-divider"></div>
+            <div class="result-col">
+              <div class="col-label corrected-label">Corrected</div>
+              <p id="grammar-corrected" class="text-block corrected"></p>
+            </div>
+          </div>
+
+          <div id="grammar-errors-section" class="errors-section hidden">
+            <div class="errors-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Issues Found
+            </div>
+            <ul id="grammar-errors"></ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════════
+         TAB 2 — AI CHATBOT
+    ════════════════════════════ -->
+    <section id="tab-chat" class="tab-content">
+
+      <div class="page-hero">
+        <h1>AI English Chatbot</h1>
+        <p>Have a real conversation — the AI adapts to your level and corrects gently as you chat.</p>
+      </div>
+
+      <div class="card chat-card">
+        <div class="chat-toolbar">
+          <div class="chat-toolbar-left">
+            
+              <div class="bot-name">AI English Assistant</div>
+              
+            </div>
+          </div>
+          <div class="chat-toolbar-right">
+            <span id="level-badge" class="level-badge beginner">Beginner</span>
+            <button id="reset-btn" class="btn ghost small">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.5"/></svg>
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div id="chat-messages" class="chat-messages">
+          <div class="message bot">
+            <div class="msg-avatar">AI</div>
+            <div class="bubble">
+              Hello! I'm your English learning assistant. Feel free to chat with me — I'll help you improve as we talk. What would you like to discuss today?
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-input-area">
+          <input id="chat-input" type="text"
+            placeholder="Type your message in English..." autocomplete="off"/>
+          <button id="chat-send-btn" class="btn send-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════════
+         TAB 3 — VOICE PRACTICE
+    ════════════════════════════ -->
+    <section id="tab-voice" class="tab-content">
+
+      <div class="page-hero">
+        <h1>Voice Pronunciation Practice</h1>
+        <p>Record your voice or upload an audio file — Whisper AI transcribes and checks your grammar.</p>
+      </div>
+
+      <div class="card">
+
+        <!-- ── Two input methods ── -->
+        <div class="voice-methods">
+
+          <!-- Method 1: Record -->
+          <div class="voice-method-card" id="method-record">
+            <div class="method-icon record-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </div>
+            <div class="method-label">Live Recording</div>
+            <div class="method-desc">Use your microphone</div>
+            <button id="record-btn" class="btn primary record-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/></svg>
+              Start Recording
+            </button>
+            <div id="record-status" class="record-status hidden">
+              <span class="dot pulsing"></span>
+              <span id="record-timer">Recording 0s</span>
+            </div>
+          </div>
+
+          <div class="voice-or">
+            <span>or</span>
+          </div>
+
+          <!-- Method 2: Upload -->
+          <div class="voice-method-card" id="method-upload">
+            <div class="method-icon upload-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+            </div>
+            <div class="method-label">Upload Audio</div>
+            <div class="method-desc">MP3, WAV, M4A, WebM, OGG</div>
+
+            <div id="drop-zone" class="drop-zone">
+              <input type="file" id="audio-file-input" accept="audio/*" hidden />
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+              <span id="drop-label">Drag &amp; drop or <u>browse</u></span>
+            </div>
+            <button id="upload-analyze-btn" class="btn success hidden">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+              Analyse File
+            </button>
+          </div>
+
+        </div>
+
+        <!-- ── Result ── -->
+        <div id="voice-result" class="result-box hidden">
+
+          <div class="score-header">
+            <div class="score-left">
+              <span class="score-label">Pronunciation Score</span>
+              <span id="voice-score" class="score-pill">—</span>
+            </div>
+            <div id="voice-score-bar-wrap" class="score-bar-wrap">
+              <div id="voice-score-bar" class="score-bar"></div>
+            </div>
+          </div>
+
+          <div class="result-grid">
+            <div class="result-col">
+              <div class="col-label original-label">What you said</div>
+              <p id="voice-spoken" class="text-block"></p>
+            </div>
+            <div class="result-divider"></div>
+            <div class="result-col">
+              <div class="col-label corrected-label">Corrected version</div>
+              <p id="voice-corrected" class="text-block corrected"></p>
+            </div>
+          </div>
+
+          <div class="feedback-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <p id="voice-feedback" class="text-block feedback"></p>
+          </div>
+
+          <div id="voice-errors-section" class="errors-section hidden">
+            <div class="errors-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Grammar Issues
+            </div>
+            <ul id="voice-errors"></ul>
+          </div>
+
+        </div>
+
+        <div class="voice-tip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          Powered by <strong>OpenAI Whisper</strong> — runs 100% offline, no internet needed.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══ LOADER ══ -->
+  <div id="loader" class="loader-overlay hidden">
+    <div class="loader-card">
+      <div class="spinner"></div>
+      <p id="loader-text">Processing...</p>
+    </div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
